@@ -1,0 +1,728 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Почвы (4)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1c73e57c-5871-810e-863a-e7b01a07b018" class="page sans"><header><img class="page-cover-image" src="i_(2).webp" style="object-position:center 38.17%"/><div class="page-header-icon page-header-icon-with-cover"><img class="icon" src="globe-plant.svg"/></div><h1 class="page-title" dir="auto">Почвы (4)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81aa-bbc3-d2e5e82c749f" class=""><strong><span style="border-bottom:0.05em solid">Почва </span></strong>- поверхностный слой суши, преобразованный в результате воздействия различных факторов почвообразования:</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8157-ace6-dde2530853c5" class="bulleted-list"><li style="list-style-type:disc">Климат</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81a8-b278-f027bd387f16" class="bulleted-list"><li style="list-style-type:disc">Организмы</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81af-871d-e376c068bd72" class="bulleted-list"><li style="list-style-type:disc">Рельеф</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81fd-9ef3-d81a1a715a3b" class="bulleted-list"><li style="list-style-type:disc">Состав горных пород</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8172-93eb-ec396ab764a8" class="bulleted-list"><li style="list-style-type:disc">Время</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81af-b3f0-dc72ccaa9d10" class="bulleted-list"><li style="list-style-type:disc">Антропогенные факторы</li></ul></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e2-92d0-ecb908bc7cf9" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-819d-bd5b-d90752e8ced5" class="">Почвы образуют особую оболочку Земли - <strong><span style="border-bottom:0.05em solid">педосферу</span></strong>.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ea-8e9c-e2dcc1e0905f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81f1-bab5-e072789692bc" class="">Идея рассматривать почвы как отдельный компонент географической оболочки, а не просто верхний слой земли, принадлежит В.В. Докучаеву (1883 г.).</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a3-a44b-fcd80b6f338e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-812b-9e6c-cc3b739cad51" class=""><strong><span style="border-bottom:0.05em solid">Почвенный профиль</span></strong> - вертикальный разрез почвы от поверхности до материнской породы. </p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8139-9f6a-d2903b565914" class="">На почвенном профиле можно выделить <strong><span style="border-bottom:0.05em solid">почвенные горизонты</span></strong> (специфические слои, непохожие друг на друга). Горизонты обозначаются большими латинскими буквами с индексами, начиная от поверхности.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-818b-a2e5-d160239a358b" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="1c73e57c-5871-8169-80a8-d2f4130020a9" class="">Типы почвенных горизонтов</h3></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8143-bb73-d5c380eab426" class=""><em>(для разных типов почв характерны разные их комбинации, а также разные особенности каждого горизонта)</em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81fc-9918-c6c70e0b49b6" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-813c-bd63-c0f5eef9cea0" class=""><strong><span style="border-bottom:0.05em solid">Органогенные горизонты:</span></strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-813d-94f8-c8ef322b0dbd" class="numbered-list" start="1"><li><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">A_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span>﻿</span></span> - подстилка. Покров из разлагающегося опада. В ней образуется перегной.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8191-a83c-e737f6024519" class="numbered-list" start="2"><li><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span>﻿</span></span> - дернина. Уплотненный и густо пронизанный корнями травянистых растений горизонт.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8156-8457-f2ae8f250adf" class="numbered-list" start="3"><li><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">A_h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span>﻿</span></span> - перегнойный горизонт.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8154-8bb1-eb930dc2f3a8" class="numbered-list" start="4"><li><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span><span>﻿</span></span> - гумусовый (перегнойно-аккумулятивный) горизонт. Определяет плодородие почвы.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8158-bef7-e7e72ea8203e" class="numbered-list" start="5"><li><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span></span><span>﻿</span></span> - торфяной горизонт. Характерен для почв заболоченных территорий. Образуется в условиях недостатка кислорода.</li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8100-a711-cad54a26669c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-818d-9b53-f079b6eac0ea" class=""><strong><span style="border-bottom:0.05em solid">Элювиальные горизонты </span></strong>(активный вынос органических/минеральных компонентов):</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81cb-a14d-e59262b1d7ef" class="">Обозначаются буквой <style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">A_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span>﻿</span></span>.</p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8140-acce-e2afc2a791ac" class="numbered-list" start="6"><li>Подзолистый - характерен для таежных почв</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-817e-9b55-ee01c82d3a7d" class="numbered-list" start="7"><li>Лессированный - характерен для почв степных и полупустынных районов</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81c0-97dc-e2b859bccd3a" class="numbered-list" start="8"><li>Осолоделый - формируется в понижениях рельефа в условиях периодического переувлажнения.</li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8139-8f19-fce0c74413de" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8118-a108-e4b1b891e5e7" class=""><strong><span style="border-bottom:0.05em solid">Иллювиальные </span></strong>(в них накапливаются вещества, вынесенные из вышележащих элювиальных горизонтов)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a5-962b-cd05347bdf1a" class="">Обозначаются буквой <style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span></span></span></span></span><span>﻿</span></span> c индексами.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81da-8d3b-c8c754abd41c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8161-8bdb-ef03c6cb7646" class=""><strong><span style="border-bottom:0.05em solid">Материнская порода </span></strong>(из нее образовалась почва). Обозначается буквой <style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span></span></span></span></span><span>﻿</span></span>.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8136-a35e-e93e83d7cd0c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8198-a114-ffdaf194720a" class=""><strong><span style="border-bottom:0.05em solid">Подстилающая порода.</span></strong> Обозначается буквой <style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">D</span></span></span></span></span><span>﻿</span></span>.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8118-8d42-e2342474b09b" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-81d3-bce9-f4ac2ef8d881" class="">Важнейшие характеристики почв</h2></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8154-ad77-c5f2126b70dd" class="bulleted-list"><li style="list-style-type:disc">Минералогический состав</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8157-91d0-c1bee82767ff" class="bulleted-list"><li style="list-style-type:disc">Гранулометрический состав</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81ea-96be-fcd664781691" class="bulleted-list"><li style="list-style-type:disc">Плотность</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8196-b666-f5241bb77d72" class="bulleted-list"><li style="list-style-type:disc">Порозность (наличие пор в почве, их средний размер)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8118-bf00-c34ef6416538" class="bulleted-list"><li style="list-style-type:disc">Новообразования - Конкреции, корки, присыпки и т.п.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81db-ba74-ca48018b67d9" class="bulleted-list"><li style="list-style-type:disc">Включения (Объекты, находящиеся в почве, но не имеющие отношения к процессам почвообразования) - кости, окаменелости, обломки породы и т.п.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-811a-b087-eb4fa315dd71" class="bulleted-list"><li style="list-style-type:disc">Биологические характеристики. Организмы, живущие в почве называют педобионтами (нанофауна, микрофауна, мезофауна, макрофауна, норники)</li></ul></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-818e-8b2d-d89d18249667" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-81b0-9df5-eca098337300" class="">Деградация почв</h2></div><div style="display:contents" dir="ltr"><table id="1c73e57c-5871-81b4-8d63-c0253aa3cec8" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8162-98c4-cdfc044bb780"><th id="XfUA" class="simple-table-header-color simple-table-header" style="width:178.5px">Вид деградации почв</th><th id="`sTK" class="simple-table-header-color simple-table-header" style="width:181.6199951171875px">Основные причины</th><th id="KNY]" class="simple-table-header-color simple-table-header" style="width:308px">Возможные пути решения проблемы</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8139-be4a-f61c53b3311f"><td id="XfUA" class="" style="width:178.5px">Водная эрозия</td><td id="`sTK" class="" style="width:181.6199951171875px">Неправильная распашка склонов, перевыпас скота, обезлесение, чрезмерное использование пестицидов и удобрений</td><td id="KNY]" class="" style="width:308px">Распашка поперек склона, высадка лесополос</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81e6-8cb9-ea16a9abc1df"><td id="XfUA" class="" style="width:178.5px">Дефляция (ветровая эрозия)</td><td id="`sTK" class="" style="width:181.6199951171875px">Опустынивание в результате перевыпаса скота/неправильных мелиоративных мероприятий/глобального изменения климата</td><td id="KNY]" class="" style="width:308px">Орошение, лесопосадки</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81f2-b3a8-c73df0f716ea"><td id="XfUA" class="" style="width:178.5px">Истощение</td><td id="`sTK" class="" style="width:181.6199951171875px">Монокультурное земледелие, отсутствие грамотного севооборота</td><td id="KNY]" class="" style="width:308px">Соблюдение севооборота</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-815f-a111-d4cb3332263b"><td id="XfUA" class="" style="width:178.5px">Загрязнение</td><td id="`sTK" class="" style="width:181.6199951171875px">Чрезмерное внесение удобрений, кислотные дожди, соседство с загрязненными водоемами/водотоками</td><td id="KNY]" class="" style="width:308px">Снижение количества вносимых удобрений, забота о чистоте водных объектов</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81b2-ab48-f6e5961ba3d9"><td id="XfUA" class="" style="width:178.5px">Засоление</td><td id="`sTK" class="" style="width:181.6199951171875px">Аридный климат, чрезмерное внесение удобрений, орошение</td><td id="KNY]" class="" style="width:308px">Подкисление, снижение кол-ва вносимых удобрений</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-811e-81b7-d4e8b50290c0"><td id="XfUA" class="" style="width:178.5px">Заболачивание</td><td id="`sTK" class="" style="width:181.6199951171875px">Гумидный климат</td><td id="KNY]" class="" style="width:308px">Осушение (но оно тоже может иметь негативные последствия)</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8135-959e-c49169259b1e"><td id="XfUA" class="" style="width:178.5px">Переуплотнение</td><td id="`sTK" class="" style="width:181.6199951171875px">Перевыпас скота</td><td id="KNY]" class="" style="width:308px">Прекращение выпаса скота на данной территории, возможно вспашка</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8182-a91c-f0d8add10d8c" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-81cd-a55c-c1394b860cfc" class="">Основные зональные типы почв</h2></div><div style="display:contents" dir="ltr"><table id="1c73e57c-5871-81a8-b532-d97ddad9f695" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-817d-9d09-d14023b6f930"><th id="C&lt;\J" class="simple-table-header-color simple-table-header" style="width:169.9499969482422px"><strong>Тип почв</strong></th><th id="&gt;_\A" class="simple-table-header-color simple-table-header"><strong>Природная зона, для которой он характерен</strong></th><th id="YuI}" class="simple-table-header-color simple-table-header" style="width:189px"><strong>Особенности</strong></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8143-bb55-dbb35862325b"><td id="C&lt;\J" class="" style="width:169.9499969482422px">Тундрово-глеевые</td><td id="&gt;_\A" class="">Тундра</td><td id="YuI}" class="" style="width:189px">Глей - горизонт, характеризующийся сине-зеленоватым цветом, бесструктурностью и низкой порозностью. Развивается в условиях переувлажнения и затрудненного доступа кислорода.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8156-86dc-fad3aa1541b3"><td id="C&lt;\J" class="" style="width:169.9499969482422px">Глеево-подзолистые (подбуры)</td><td id="&gt;_\A" class="">Лесотундра</td><td id="YuI}" class="" style="width:189px">Бурый цвет подгумусового горизонта, обусловленный накоплением гидроокиси железа.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8115-9b02-f9ef12eb7cc2"><td id="C&lt;\J" class="" style="width:169.9499969482422px">Подзолистые</td><td id="&gt;_\A" class="">Бореальные леса</td><td id="YuI}" class="" style="width:189px">Горизонт A2 имеет пепельный цвет. Формируются в условиях промывного водного режима и сезонного промерзания верхнего слоя почвы.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8158-8eed-c7cade004afe"><td id="C&lt;\J" class="" style="width:169.9499969482422px">Дерново-подзолистые</td><td id="&gt;_\A" class="">Смешанные леса</td><td id="YuI}" class="" style="width:189px">Дерновый и подзолистый - два принципиально разных процесса почвообразования. Свойства сильно зависят от выраженности каждого из них.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8138-807f-f23376a9a30a"><td id="C&lt;\J" class="" style="width:169.9499969482422px">Серые лесные</td><td id="&gt;_\A" class="">Широколиственные леса</td><td id="YuI}" class="" style="width:189px">Вторые по плодородности после черноземов.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-812d-bf4a-f49629eefcb1"><td id="C&lt;\J" class="" style="width:169.9499969482422px">Бурые лесные</td><td id="&gt;_\A" class="">Широколиственные леса </td><td id="YuI}" class="" style="width:189px">Формируются в более мягком климате, чем серые лесные (например, в Центральной Европе), либо в зонах умеренного муссонного климата (Приморский Край).</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8169-8c16-fade8804c7d1"><td id="C&lt;\J" class="" style="width:169.9499969482422px">Чернозёмы</td><td id="&gt;_\A" class="">Лесостепи и степи</td><td id="YuI}" class="" style="width:189px">Самые плодородные почвы в мире, мощность гумусового горизонта может достигать 80 см и более. Делятся на пять подтипов - оподзоленные, выщелоченные, типичные, центральные и южные. Самые плодородные - типичные.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81bd-8b7f-ca129342dcc1"><td id="C&lt;\J" class="" style="width:169.9499969482422px">Бурые</td><td id="&gt;_\A" class="">Полупустыни</td><td id="YuI}" class="" style="width:189px">Водный режим - непромывной. Возможно образование корки на поверхности. Сильно засолены.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8195-b116-e142bd57a9cf"><td id="C&lt;\J" class="" style="width:169.9499969482422px">Краснозёмы и желтозёмы</td><td id="&gt;_\A" class="">Влажные субтропические и муссонные леса</td><td id="YuI}" class="" style="width:189px">Водный режим - промывной. Активный вынос щелочей. В краснозёмах много соединений железа, магния и алюминия, а в желтоземах - кремния.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-815f-934e-f8f093051b64"><td id="C&lt;\J" class="" style="width:169.9499969482422px">Коричневые</td><td id="&gt;_\A" class="">Жестколистные леса и редколесья (в средиземноморском климате)</td><td id="YuI}" class="" style="width:189px">Формируются в условиях сухого жаркого лета и короткой зимы. Повышенное содержание железа и кальция. Щелочная реакция. Дстаточно плодородны, но зачастую земледелие возможно только при дополнительном орошении.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81d8-8bdd-c92c72e39147"><td id="C&lt;\J" class="" style="width:169.9499969482422px">Красно-бурые</td><td id="&gt;_\A" class="">Сухие саванны</td><td id="YuI}" class="" style="width:189px">Длинный сухой сезон, попадающий в почву опад очень быстро сушится, из-за чего органические вещества минерализуются в верхних слоях.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8121-b8ba-d70fa5be2726"><td id="C&lt;\J" class="" style="width:169.9499969482422px">Красные ферралитные</td><td id="&gt;_\A" class="">Влажные саванны и влажные экваториальные леса</td><td id="YuI}" class="" style="width:189px">Высокое содержание соединений железа обуславливает окраску почвы.</td></tr></div></tbody></table></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8177-a176-cb86a9874c40" class="image" style="text-align:left"><a href="image.png"><img style="width:864px" src="image.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-8151-9ca9-c9204a61d341" class="">Азональные типы почв</h2></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8152-bb7e-f2fb9d8df183" class="numbered-list" start="1"><li><strong><span style="border-bottom:0.05em solid">Аллювиальные</span></strong><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8178-bbf4-c71a79a8e514" class="">Образуются в поймах и на надпойменных террасах крупных (и не очень) речных долин.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81dd-8c63-eeda05c686b0" class="">Характерные особенности:</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81cb-9aa3-fb886fb97b54" class="bulleted-list"><li style="list-style-type:disc">Слоистая структура</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81d1-bb9d-df8cb67d7454" class="bulleted-list"><li style="list-style-type:disc">Молодой возраст</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8167-8356-db6d42530246" class="bulleted-list"><li style="list-style-type:disc">Повышенная увлажненность</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-811e-a709-d77fa7c531b1" class="bulleted-list"><li style="list-style-type:disc">Наличие включений - например, галечника</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8167-a1ea-e6c7f2aafbc5" class="bulleted-list"><li style="list-style-type:disc">Весьма плодородны (ил и прочие отложения, остающиеся в зоне поймы после половодья, являются неплохим удобрением). Издревле в поймах рек располагались огороды.</li></ul></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e7-8239-ea7c2776180d" class="">
+</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-817a-97f1-e74a20c08fc6" class="numbered-list" start="2"><li><strong><span style="border-bottom:0.05em solid">Торфяные и торфяно-глеевые почвы болот</span></strong><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8103-80a8-ca9a9ca98aba" class="">Формируются в условиях переувлажнения (в т.ч. застойными грунтовыми водами)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8132-8df3-f69b3f7d42ee" class="">Активное образование торфа</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8145-b59b-db8d73c316f3" class="">При осушении становятся пригодными для земледелия и очень плодородными (т.к. торф - отличное удобрение).</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8126-a79e-fbb2e97b9077" class="">
+</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81c1-8624-f00b2b1b6558" class="numbered-list" start="3"><li><strong><span style="border-bottom:0.05em solid">Вулканические</span></strong><div style="display:contents" dir="auto"><p id="1c73e57c-5871-819f-b3e5-d96798ecd8ea" class="">Характерные особенности</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-818e-916b-d70a5d15f011" class="bulleted-list"><li style="list-style-type:disc">Слоистость профиля</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81bf-a0b4-d15a95405a42" class="bulleted-list"><li style="list-style-type:disc">Высокое содержание органических веществ</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8152-9e98-d98509736a09" class="bulleted-list"><li style="list-style-type:disc">Иллювиальные горизонты зачастую имеют охристую окраску</li></ul></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81cf-b7b5-df54f0ec86bb" class="">
+</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8114-b4f2-d7f47d27cd5b" class="numbered-list" start="4"><li><strong><span style="border-bottom:0.05em solid">Засоленные почвы - солоди, солончаки и солонцы</span></strong><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8146-b4ba-eeb44b75b7ee" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Солоди </span></strong>- формируются по пониженным участкам рельефа в условиях периодического переувлажнения. Их образование объясняется либо рассолонцеванием солонцов, либо сезонным воздействием на почву слабоминерализованных грунтовых вод. Могут встречаться в зоне распространения вечной мерзлоты, но чаще - в лесостепях, пустынях и полупустынях. Имеются признаки оглеения. Докучаев относил их к подзолистым почвам.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8199-a9a4-f7b43bb083a9" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Солонцы </span></strong>- содержат большое количество водорастворимых солей в иллювиальном горизонте (то есть на некоторой глубине, в отличие от солончаков). Встречаются в аридных и субаридных областях.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8173-a1ca-f652ced3de61" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Солончаки </span></strong>- содержат большое количество водорастворимых солей на поверхности. Растительности практически нет. Крупнейший солончак мира - Уюни в Боливии, В России - Эльтон (Волгоградская область) и Баскунчак (Астраханская)</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a9-9c78-f823bc6049b0" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81b8-a797-f2cc0836af75" class="">
+</p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-816a-b861-dbee350e81aa" class="numbered-list" start="5"><li><strong><span style="border-bottom:0.05em solid">Горные почвы</span></strong><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81f3-b914-c152246a814a" class="">Некоторые из типов почвенного покрова, встречающиеся в горах, не имеют равнинных аналогов. Например:</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-815d-8666-d0a336bd1857" class="bulleted-list"><li style="list-style-type:disc">Горно-луговые (Небольшая мощность, имеют сильнокислую реакцию, интенсивный дерновой процесс, активное гумусонакопление)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8155-81d1-d0e08937576b" class="bulleted-list"><li style="list-style-type:disc">Горно-тундровые (Очень маленькая мощность (как правило, менее 30см). Интенсивное физическое выветривание. Не образуют сплошного покрова, чередуясь с выходами скальных пород)</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-810c-9f6d-ea535c9b6ada" class="">
+</p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81bd-a6e3-f6d2e2381a0f" class="numbered-list" start="6"><li><strong><span style="border-bottom:0.05em solid">Антропогенные типы почв</span></strong><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81fe-a2ce-fc7abb6399a3" class="bulleted-list"><li style="list-style-type:disc">Терра-прета</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81ff-9c20-d33cb36bf2eb" class="bulleted-list"><li style="list-style-type:disc">Плаггены</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-819c-958c-da9d5e083db7" class="bulleted-list"><li style="list-style-type:disc">Рисовые почвы</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81ec-afd9-f444e843b8e5" class="bulleted-list"><li style="list-style-type:disc">Урбаноземы</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-817e-a82e-d43ce2649b84" class="bulleted-list"><li style="list-style-type:disc">Технозёмы</li></ul></div></li></ol></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
